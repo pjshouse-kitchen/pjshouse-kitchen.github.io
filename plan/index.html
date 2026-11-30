@@ -87,7 +87,7 @@ body{background:var(--bg)}
 .strip{margin-top:0}
 .foot{display:none}#app[style*="block"]~.foot{display:block}.foot{padding:18px max(4vw,18px) 28px;color:var(--sub);font-size:12.5px;text-align:center}
 #lock .av{background:#c8693d}
-</style></head>
+.sinkpic{display:block;width:160px;height:115px;object-fit:contain;background:white;margin-bottom:10px;border-radius:6px}.sinkscroll{overflow-x:auto}.sinks table{min-width:660px}.sinks td{padding:16px 10px}.sinks a{color:var(--blue);text-decoration:none}.sinks a:hover{text-decoration:underline}</style></head>
 <body>
 <div id="lock"><form id="lf"><div class="av">KF</div><h2>Kitchen plan</h2><p class="hint">Enter the passcode to open the plan.</p><input id="pc" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode"><button class="btn" type="submit" id="lb">Open</button><p id="lm" class="hint"></p></form></div>
 <div id="app" style="display:none">
@@ -105,7 +105,7 @@ body{background:var(--bg)}
 </div>
 <script>
 if(!(window.google&&google.script&&google.script.run)){(function(){const U='https://script.google.com/macros/s/AKfycbwUBpmqpO6RxyX5iRrkzN-dW0CkoyMfjvf0RDzupUNNpfyLbAyOyieRUMsyl9lxpJnW/exec';function chain(ok,fail){return new Proxy({},{get(_,fn){if(fn==='withSuccessHandler')return h=>chain(h,fail);if(fn==='withFailureHandler')return h=>chain(ok,h);return(...args)=>{fetch(U,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(r=>r.json()).then(j=>{if(j.ok){ok&&ok(j.v)}else{fail&&fail({message:j.e})}}).catch(e=>{fail&&fail({message:String(e)})})}}})}window.google={script:{run:chain(null,null)}}})()}
-const TABNAMES=[['tl','Timeline'],['list','List'],['out','Outreach'],['price','Pricing'],['dec','Decisions'],['risk','Risks']];
+const TABNAMES=[['tl','Timeline'],['list','List'],['out','Outreach'],['price','Pricing'],['sinks','Sinks'],['dec','Decisions'],['risk','Risks']];
 const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
 const DAY=864e5, PAL=['#8270db','#e56910','#0c66e4','#22a06b','#758195'];
 const ST=['To do','In progress','Done'];
@@ -174,6 +174,15 @@ function decisions(){const o=D.Decisions.filter(d=>d.s==='Open'),dn=D.Decisions.
 function risks(){const lv=x=>x>=3?'h':x===2?'m':'',sc=r=>r.l*r.i;const L=['','Low','Medium','High'];
  const rs=[...D.Risks].sort((a,b)=>(a.s==='Open'?0:1)-(b.s==='Open'?0:1)||sc(b)-sc(a));
  return `<div class="wrap"><h2>${D.Risks.filter(r=>r.s==='Open').length} open risks</h2>`+rs.map(r=>`<div class="card ${r.s==='Open'?'':'done'}"><div class="cg"><span class="lik ${lv(sc(r)>=6?3:sc(r)>=4?2:1)}">${sc(r)>=6?'High':sc(r)>=4?'Medium':'Low'}</span><div><div class="nm">${esc(r.t)}</div><div class="sm">Likelihood ${L[r.l]||r.l} · Impact ${L[r.i]||r.i} · ${esc(r.o)}</div><div class="sm">${esc(r.m)}</div></div><button class="btn g" data-rt="${r.id}">${r.s==='Open'?'Close risk':'Reopen'}</button></div></div>`).join('')+`<h3>Add a risk</h3><div class="card"><div class="f"><div class="w"><label>Risk</label><input id="rt"></div><div class="w"><label>What we will do about it</label><input id="rm"></div><div><label>Likelihood</label><select id="rl"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></div><div><label>Impact</label><select id="ri"><option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option></select></div><div><label>Owner</label><input id="ro" value="Alex"></div><div class="w"><button class="btn" id="radd">Add risk</button></div></div></div></div>`}
+
+const SINKS=[
+{id:'lido',n:'Hafele Lido',p:'£209.95',b:'540 × 400 mm',c:'540 × 400 mm',tag:'Lowest price · default choice',img:'https://thetapcollection.co.uk/cdn/shop/files/H_fele_Lido_Undermount_Single_Bowl_Kitchen_Sink_For_600mm_Cabinet_in_Stainless_Steel_56782240.jpg?crop=center&height=600&v=1744541017&width=600',del:'In stock. Delivery time not stated.',u:'https://thetapcollection.co.uk/products/hafele-lido-undermount-single-bowl-kitchen-sink-for-600mm-cabinet-in-stainless-steel'},
+{id:'maris',n:'Franke Maris MRX 210-55',p:'£391.94',b:'See manufacturer template',c:'550 × 400 mm',tag:'Premium option',img:'https://cdn11.bigcommerce.com/s-3tutk63f1q/images/stencil/500x659/products/12535/21003/CFR910_CO_1156x742__00133.1570719597.jpg?c=2',del:'In stock. Free next working day delivery.',u:'https://www.sinks.co.uk/franke-maris-mrx-210-55-1b-inset-undermount-sink-brushed-steel/'},
+{id:'murano',n:'Mastercraft Murano',p:'£213.55',b:'See manufacturer template',c:'505 × 405 mm',tag:'Alternative · confirm it can be bought separately from a Mastercraft kitchen',img:'https://d2j6dbq0eux0bg.cloudfront.net/images/84841945/products/877115752/6398246505.jpg',del:'Delivery time not stated.',u:'https://www.mastercraftkitchens.co.uk/accessories/Mastercraft-Murano-Single-Bowl-Stainless-Steel-Sink-540-x-440mm-p877115752'}
+];
+function sinks(){const d=D.Decisions.find(x=>x.id==='sink-choice'),chosen=d&&d.r||'Hafele Lido';
+return `<div class="wrap sinks"><h2>A sink for the new worktop</h2><div class="card" style="border-left:4px solid #7a9a7e"><b>Current choice: ${esc(chosen)}</b><div class="sm">${d?'Saved to the shared plan.':'Cheapest option preselected. Choose another below any time.'}</div></div><p>Three stainless-steel undermount options, all suitable for a 600 mm cabinet. Nothing bought.</p><p class="hint">Shortlist prices, check the retailer's current price and delivery before ordering.</p><div class="sinkscroll"><table><thead><tr><th>Sink</th><th>Price & delivery</th><th>Bowl</th><th>Cut-out</th><th>Your choice</th></tr></thead><tbody>${SINKS.map(x=>`<tr><td><a href="${x.u}" target="_blank" rel="noopener noreferrer"><img class="sinkpic" src="${x.img}" alt="${x.n} stainless-steel sink" loading="lazy"><b>${x.n}</b></a><div class="sm">${x.tag}</div></td><td><b>${x.p}</b><div class="sm">${x.del}</div></td><td>${x.b}</td><td>${x.c}</td><td><button class="chip" data-sink="${x.id}" aria-pressed="${chosen===x.n}">${chosen===x.n?'✓ Chosen':'Choose this one'}</button></td></tr>`).join('')}</tbody></table></div><div class="card" style="margin-top:20px"><b>Order the sink first. Cut the stone to its template.</b><p>The hole can shrink to suit the chosen sink. Treat 595 × 440 mm as flexible until confirmed otherwise. The fabricator should use the actual sink and its manufacturer template, not these shortlist dimensions, for the final cut.</p><p class="hint">Your choice saves to the shared plan as a decision. Choosing here does not place an order.</p></div></div>`}
+
 // ---------- shell
 function strip(){const T=totals(),done=D.Tasks.filter(t=>t.s==='Done').length,od=D.Decisions.filter(d=>d.s==='Open').length,sent=D.Suppliers.filter(s=>!['To contact','Not using'].includes(s.s)).length,qd=D.Suppliers.filter(s=>s.k).length;
  const end=Math.max(...D.Phases.map(p=>pd(p.end)).filter(Boolean));
@@ -182,12 +191,13 @@ function strip(){const T=totals(),done=D.Tasks.filter(t=>t.s==='Done').length,od
 function toolbar(){const owners=[...new Set(D.Tasks.flatMap(t=>t.o.split(/ \/ | with /)))].filter(Boolean).sort();
  return `<div class="bar"><input type="search" id="q" placeholder="Search tasks" value="${esc(q)}"><select id="own"><option value="">All owners</option>${owners.map(o=>`<option ${o===own?'selected':''}>${esc(o)}</option>`).join('')}</select>${tab==='tl'?'<button class="chip" id="coll">Collapse all</button><button class="chip" id="wrp" aria-pressed="false">Wrap long text</button><span class="hint">Tap a status to move it on: To do, In progress, Done.</span>':''}</div>`}
 function draw(){strip();$('#tabs').innerHTML=TABNAMES.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('');
- const y=scrollY;let h='';if(tab==='tl'||tab==='list')h=toolbar()+'<div id="body">'+(tab==='tl'?tasksView():listView())+'</div>';else h={out:outreach,price:pricing,dec:decisions,risk:risks}[tab]();
+ const y=scrollY;let h='';if(tab==='tl'||tab==='list')h=toolbar()+'<div id="body">'+(tab==='tl'?tasksView():listView())+'</div>';else h={out:outreach,price:pricing,dec:decisions,risk:risks,sinks:sinks}[tab]();
  $('#view').innerHTML=h;scrollTo(0,y)}
 function redrawBody(){const b=$('#body');if(b)b.innerHTML=tab==='tl'?tasksView():listView()}
 const next=(s,a)=>a[(a.indexOf(s)+1)%a.length];
 document.addEventListener('click',e=>{const t=e.target.closest('button,input[type=checkbox]');if(!t)return;const g=a=>t.dataset[a];
  if(g('tab')){tab=g('tab');localStorage.setItem('kt',tab);draw();return}
+ if(g('sink')){const x=SINKS.find(x=>x.id===g('sink'));if(!x)return;let d=D.Decisions.find(x=>x.id==='sink-choice');if(!d){d={id:'sink-choice',d:iso(Date.now()),t:'Choose the kitchen sink',x:'Sink shortlist choice only. No order placed.',s:'Decided',o:'Alex / Archna',due:'',r:''};D.Decisions.push(d)}d.r=x.n;d.s='Decided';mark('Decisions',d.id);draw();return}
  if(g('st')){const k=D.Tasks.find(x=>x.id===g('st'));k.s=next(k.s,ST);mark('Tasks',k.id);strip();redrawBody();return}
  if(g('of')){ofilter=g('of');draw();return}
  if(t.id==='wrp'){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);document.body.classList.toggle('wrapt',on);return}
