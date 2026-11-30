@@ -75,13 +75,30 @@ td.n{text-align:right;white-space:nowrap}
 #lock{display:none;min-height:100vh;place-items:center;padding:20px}#lock form{width:min(340px,100%);display:grid;gap:12px;text-align:left}#lock input{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px;min-height:44px;font-size:16px}
 a{color:var(--blue)}
 @media(max-width:700px){:root{--lc:230px}.own{display:none}.f{grid-template-columns:1fr}h1{font-size:21px}.cg{grid-template-columns:auto 1fr}.cg>:nth-child(3){grid-column:1/-1}table.stack thead{display:none}table.stack td{display:block;border:0;padding:2px 10px}table.stack tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td.n{text-align:left}}
+
+body{background:var(--bg)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px max(4vw,18px) 22px;background:light-dark(linear-gradient(135deg,#fff3dd,#f7e0c4 60%,#f3d3b0),linear-gradient(135deg,#2b2520,#33291f));border-bottom:1px solid var(--line);overflow:hidden}
+.herotxt{max-width:560px}
+.eyebrow{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#a0562f,#e2a47f);font-weight:600;margin-bottom:6px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.12;font-weight:700;letter-spacing:-.01em;font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+.hero .lede{margin:0;font-size:15px;color:var(--sub)}
+.art{width:min(46%,420px);height:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(80,50,20,.15))}
+@media(max-width:720px){.hero{flex-direction:column;align-items:flex-start;padding:20px 16px}.art{width:100%;max-width:360px}}
+.strip{margin-top:0}
+.foot{display:none}#app[style*="block"]~.foot{display:block}.foot{padding:18px max(4vw,18px) 28px;color:var(--sub);font-size:12.5px;text-align:center}
+#lock .av{background:#c8693d}
 </style></head>
 <body>
 <div id="lock"><form id="lf"><div class="av">KF</div><h2>Kitchen plan</h2><p class="hint">Enter the passcode to open the plan.</p><input id="pc" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode"><button class="btn" type="submit" id="lb">Open</button><p id="lm" class="hint"></p></form></div>
 <div id="app" style="display:none">
-<div class="top"><div class="av">KF</div><div class="crumb">Projects / <b>KIT</b> / Home kitchen</div><div class="meta" id="meta">Loading…</div></div>
-<h1 id="h1">Kitchen fix: corner run, sink and water softener</h1>
-<p class="lede">Shared plan for Alex and Archna. Everything on this page saves straight to the shared sheet, so tick things off and type in quotes and feedback as they come in. Dates are indicative until trades are booked.</p>
+<header class="hero"><div class="herotxt"><div class="eyebrow" id="meta">Loading…</div><h1 id="h1">Kitchen fix: corner run, sink and water softener</h1><p class="lede">Alex and Archna's plan for the corner run, the new sink and the water softener. Tick things off and type in quotes as they arrive. It all saves to the shared sheet. Dates are a guide until trades are booked.</p></div><svg class="art" viewBox="0 0 520 220" role="img" aria-label="Illustration of a kitchen corner with sink, worktop and cabinets" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffd48a"/></linearGradient></defs>
+<rect x="30" y="20" width="150" height="104" rx="8" fill="url(#wg)" stroke="#b98a52" stroke-width="5"/><path d="M105 20v104M30 72h150" stroke="#b98a52" stroke-width="4"/><path d="M60 118c20-30 40-30 60 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+<path d="M250 20v40" stroke="#8a6a4a" stroke-width="3"/><path d="M226 100c0-26 48-26 48 0z" fill="#c8693d"/><circle cx="250" cy="102" r="6" fill="#ffd48a"/>
+<rect x="320" y="30" width="170" height="14" rx="3" fill="#b98a52"/><rect x="332" y="14" width="40" height="16" rx="3" fill="#7a9a7e"/><rect x="384" y="18" width="30" height="12" rx="3" fill="#c8693d"/><rect x="426" y="10" width="48" height="20" rx="3" fill="#e8c9a0"/>
+<rect x="20" y="132" width="480" height="16" rx="4" fill="#e9dcc8" stroke="#b98a52" stroke-width="3"/>
+<rect x="30" y="148" width="460" height="62" rx="4" fill="#7a9a7e"/><path d="M130 148v62M230 148v62M330 148v62M430 148v62" stroke="#5f7d63" stroke-width="3"/><g fill="#f3ead8"><circle cx="118" cy="168" r="4"/><circle cx="142" cy="168" r="4"/><circle cx="218" cy="168" r="4"/><circle cx="242" cy="168" r="4"/><circle cx="318" cy="168" r="4"/><circle cx="342" cy="168" r="4"/><circle cx="418" cy="168" r="4"/><circle cx="442" cy="168" r="4"/></g>
+<rect x="190" y="124" width="82" height="10" rx="4" fill="#9aa6b2"/><path d="M231 124v-26c0-10 14-12 22-6" fill="none" stroke="#9aa6b2" stroke-width="7" stroke-linecap="round"/>
+<path d="M395 132c-6-26 2-40 10-48 6 12 4 36-2 48z" fill="#5f7d63"/><path d="M410 132c6-22 20-34 30-38-2 16-10 30-22 38z" fill="#7a9a7e"/><rect x="392" y="124" width="36" height="12" rx="3" fill="#c8693d"/></svg></header>
 <div class="strip" id="strip"></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="view"><p class="wrap">Loading the kitchen plan…</p></div>
@@ -161,7 +178,7 @@ function risks(){const lv=x=>x>=3?'h':x===2?'m':'',sc=r=>r.l*r.i;const L=['','Lo
 function strip(){const T=totals(),done=D.Tasks.filter(t=>t.s==='Done').length,od=D.Decisions.filter(d=>d.s==='Open').length,sent=D.Suppliers.filter(s=>!['To contact','Not using'].includes(s.s)).length,qd=D.Suppliers.filter(s=>s.k).length;
  const end=Math.max(...D.Phases.map(p=>pd(p.end)).filter(Boolean));
  $('#strip').innerHTML=`<div>Target finish<b>${new Date(end).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</b></div><div>Tasks done<b>${done} of ${D.Tasks.length}</b></div><div>Open decisions<b>${od}</b></div><div>Contacted<b>${sent} · ${qd} quote${qd===1?'':'s'}</b></div><div>Working figure<b>${gbp(T.w)}</b></div><div>Estimate range<b>${gbp(T.lo)}–${gbp(T.hi)}</b></div>`;
- $('#meta').innerHTML=`<span id="sync" class="sync${saveErr?' err':''}" style="margin:0">${esc(lastSaved||'Live from the shared sheet')}</span>`}
+ $('#meta').innerHTML=`<span id="sync" class="sync${saveErr?' err':''}" style="margin:0">${esc(lastSaved||'Saved automatically')}</span>`}
 function toolbar(){const owners=[...new Set(D.Tasks.flatMap(t=>t.o.split(/ \/ | with /)))].filter(Boolean).sort();
  return `<div class="bar"><input type="search" id="q" placeholder="Search tasks" value="${esc(q)}"><select id="own"><option value="">All owners</option>${owners.map(o=>`<option ${o===own?'selected':''}>${esc(o)}</option>`).join('')}</select>${tab==='tl'?'<button class="chip" id="coll">Collapse all</button><button class="chip" id="wrp" aria-pressed="false">Wrap long text</button><span class="hint">Tap a status to move it on: To do, In progress, Done.</span>':''}</div>`}
 function draw(){strip();$('#tabs').innerHTML=TABNAMES.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('');
@@ -206,4 +223,4 @@ function boot(){status('Loading…');google.script.run.withSuccessHandler(open_)
 $('#lf').addEventListener('submit',e=>{e.preventDefault();const b=$('#lb');b.disabled=true;$('#lm').textContent='Checking…';
  google.script.run.withSuccessHandler(r=>{b.disabled=false;if(r.ok){TOK=r.token;store('kt_tok',TOK);boot()}else{$('#pc').value='';$('#lm').textContent=r.wait?'Too many wrong tries. Try again in '+r.wait+' minute'+(r.wait===1?'':'s')+'.':'Wrong passcode. '+(r.left||0)+' tr'+(r.left===1?'y':'ies')+' left before a lockout.'}}).withFailureHandler(()=>{b.disabled=false;$('#lm').textContent='Something went wrong. Try again.'}).unlock($('#pc').value)});
 TOK=fetchStore('kt_tok');if(TOK)boot();else showLock('');
-</script></body></html>
+</script><div class="foot" id="foot">Made for Alex and Archna. Changes save to the shared sheet.</div></body></html>
